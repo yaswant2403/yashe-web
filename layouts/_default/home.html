@@ -6,6 +6,14 @@
 
 {{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
 <div class="intro">
+    {{/* Site addition: photo from assets/ (homeIntroImage). Hugo only shrinks + converts it; framing is in custom.css (.intro-photo) */}}
+    {{ with .Site.Params.homeIntroImage }}
+    {{ with resources.Get . }}
+    {{ with .Process "resize 800x webp" }}
+    <img class="intro-photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Photo of {{ site.Title }}">
+    {{ end }}
+    {{ end }}
+    {{ end }}
     {{ with .Site.Params.homeIntroTitle }}
     <h1>{{ . }}</h1>
     {{ end }}

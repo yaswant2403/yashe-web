@@ -61,3 +61,35 @@ html.light .theme-toggle .icon-moon { display: inline-flex; }
 .list-container:has(+ .list-container) {
   padding-bottom: 0;
 }
+
+/* Home intro photo, right of the text; centered above it on phones.
+   Framing knobs:
+     width           -> how big the photo is on the page
+     aspect-ratio    -> shape of the frame (1 / 1 square, 4 / 5 portrait, 3 / 2 = whole wide photo)
+     object-position -> which part of the photo shows: "X% Y%"
+                        X: 0% = left edge, 100% = right edge
+                        Y: 0% = top edge,  100% = bottom edge
+     border-radius   -> corners (12px soft, 50% circle) */
+.intro-photo {
+  float: right;
+  width: 250px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 77% 0%;
+  border-radius: 50%;
+  margin: var(--h1-margin-top) 0 1rem 1.5rem;
+}
+.intro::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+@media (max-width: 600px) {
+  .intro-photo {
+    float: none;
+    display: block;
+    width: 160px;
+    margin: 1.5rem auto 0;
+  }
+}

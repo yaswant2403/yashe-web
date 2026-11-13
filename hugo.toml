@@ -21,6 +21,7 @@ hideHeader = false
 
 # Intro on main page, content is markdown
 homeIntroTitle = 'About Me'
+homeIntroImage = 'images/pfp_galaxy.jpg'  # in assets/; remove to hide
 homeIntroContent = """
 I am Yash Ejjagiri, a SURA/CRESST II Research Assistant at NASA Goddard Space Flight Center (GSFC), where I develop neural-network emulators of pulse-profile models for NICER X-ray data to constrain neutron-star mass, radius, and magnetic field geometries.
 
